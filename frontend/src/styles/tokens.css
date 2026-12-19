@@ -1,0 +1,80 @@
+:root {
+  /* Strict Brand Colour System */
+  --color-deep-ocean: #2B4D59;
+  --color-deep-ocean-dark: #1B333C;
+  --color-rescue-teal: #39998E;
+  --color-rescue-teal-dark: #226B62;
+  --color-golden-hour: #FFDC7C;
+  --color-golden-hour-dark: #855D00;
+  --color-warm-amber: #FFAA67;
+  --color-warm-amber-dark: #9A4809;
+  --color-emergency-coral: #DA674A;
+  --color-emergency-coral-dark: #A53B20;
+
+  /* Supporting Neutral & Semantic Surfaces */
+  --surface-ivory: #FAF9F5;
+  --surface-white: #FFFFFF;
+  --surface-pale-teal: #EAF3F0;
+  --surface-soft-gold: #FFF7E5;
+  --surface-soft-amber: #FFF3E8;
+  --surface-soft-coral: #FCEEEB;
+  --border-neutral: #DCE5E2;
+  --border-strong: #B8C8C3;
+
+  /* Backwards-compatible aliases for Operational Platform */
+  --background-primary: #FFFFFF;
+  --background-secondary: #FAF9F5;
+  --background-warm: #FFF7E5;
+  --surface-primary: #FFFFFF;
+  --color-rescue-teal-soft: #EAF3F0;
+  --color-warm-amber-soft: #FFF3E8;
+  --color-emergency-coral-soft: #FCEEEB;
+  --border-subtle: #DCE5E2;
+
+  --text-primary: #2B4D59;
+  --text-secondary: #4D6269;
+  --text-muted: #5E7278;
+
+  /* 4px / 8px Spacing System */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 40px;
+  --space-8: 48px;
+  --space-9: 64px;
+  --space-10: 80px;
+  --space-11: 96px;
+  --space-12: 128px;
+
+  /* Radii & Subtle Elevation */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --shadow-xs: 0 1px 2px rgba(43, 77, 89, 0.04);
+  --shadow-sm: 0 4px 16px rgba(43, 77, 89, 0.06);
+  --shadow-md: 0 10px 28px rgba(43, 77, 89, 0.08);
+
+  /* Typography */
+  --font-display: 'Manrope', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Motion Timing Tokens */
+  --motion-btn: 140ms;
+  --motion-fast: 140ms;
+  --motion-hover: 180ms;
+  --motion-ui: 240ms;
+  --motion-standard: 260ms;
+  --motion-component: 360ms;
+  --motion-panel: 360ms;
+  --motion-reveal: 560ms;
+  --motion-scene: 850ms;
+
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+}
