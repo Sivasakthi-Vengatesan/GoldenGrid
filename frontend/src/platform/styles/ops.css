@@ -106,12 +106,22 @@
 }
 
 .ops-sidebar {
-  background: var(--ops-nav-bg);
-  color: var(--ops-nav-text);
+  background-color: var(--ops-nav-bg);
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(7, 23, 27, 0.80) 0%,
+      rgba(9, 28, 33, 0.72) 48%,
+      rgba(6, 18, 22, 0.86) 100%
+    ),
+    url('/static/images/sidebar-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  color: #FFFFFF;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  border-right: 1px solid var(--ops-nav-border);
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
   position: sticky;
   top: 0;
   height: 100vh;
@@ -124,27 +134,29 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid var(--ops-nav-border);
+  background: rgba(6, 19, 23, 0.45);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
   gap: 8px;
 }
 
 .ops-sidebar__collapse-btn {
-  background: transparent;
-  border: 1px solid transparent;
-  color: var(--ops-nav-muted);
-  width: 30px;
-  height: 30px;
-  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+  width: 32px;
+  height: 32px;
+  border-radius: 7px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
   transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
 }
 
 .ops-sidebar__collapse-btn:hover {
-  background: var(--ops-nav-hover);
-  border-color: var(--ops-nav-border);
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.4);
   color: #FFFFFF;
 }
 
@@ -159,14 +171,15 @@
   font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.08em;
-  color: var(--ops-nav-group);
+  color: #C4DFE4;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
   padding: 10px 10px 4px;
   text-transform: uppercase;
   cursor: pointer;
 }
 
 .ops-sidebar__group-toggle:hover {
-  color: var(--ops-nav-muted);
+  color: #FFFFFF;
 }
 
 .ops-sidebar__group-label {
@@ -174,7 +187,8 @@
   font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.08em;
-  color: var(--ops-nav-group);
+  color: #C4DFE4;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
   padding: 10px 10px 4px;
   text-transform: uppercase;
 }
@@ -187,58 +201,67 @@
   gap: 10px;
   padding: 8px 10px;
   margin: 2px 0;
-  border: none;
+  border: 1px solid transparent;
   border-radius: 7px;
-  background: transparent;
-  color: var(--ops-nav-muted);
+  background: rgba(6, 20, 24, 0.28);
+  color: #F2F7F8;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
   font-family: var(--font-sans);
   font-size: 13.5px;
   font-weight: 500;
   text-align: left;
   cursor: pointer;
-  transition: background-color 140ms ease, color 140ms ease;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
 }
 
 .ops-nav-item:hover {
-  background: var(--ops-nav-hover);
+  background: rgba(16, 47, 53, 0.72);
+  border-color: rgba(255, 255, 255, 0.18);
   color: #FFFFFF;
 }
 
 .ops-nav-item--active {
-  background: var(--ops-nav-active);
+  background: rgba(24, 96, 89, 0.92);
+  border-color: rgba(79, 209, 197, 0.42);
   color: #FFFFFF;
   font-weight: 600;
-  box-shadow: inset 3px 0 0 var(--ops-nav-accent);
+  box-shadow: inset 3px 0 0 var(--ops-nav-accent), 0 2px 8px rgba(0, 0, 0, 0.28);
 }
 
 .ops-nav-badge {
   font-family: var(--font-mono);
   font-size: 10.5px;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1;
-  padding: 3px 6px;
+  padding: 3px 7px;
   border-radius: 999px;
   flex-shrink: 0;
+  text-shadow: none;
+  border: 1px solid transparent;
 }
 
 .ops-nav-badge--neutral {
-  background: rgba(255, 255, 255, 0.12);
-  color: #E2ECEE;
+  background: rgba(9, 24, 28, 0.78);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #F1F6F7;
 }
 
 .ops-nav-badge--success {
-  background: rgba(22, 163, 74, 0.25);
+  background: rgba(10, 46, 28, 0.85);
+  border-color: rgba(134, 239, 172, 0.42);
   color: #86EFAC;
 }
 
 .ops-nav-badge--warning {
-  background: rgba(217, 119, 6, 0.28);
+  background: rgba(66, 36, 6, 0.88);
+  border-color: rgba(253, 230, 138, 0.48);
   color: #FDE68A;
 }
 
 .ops-nav-badge--critical {
-  background: rgba(220, 38, 38, 0.34);
-  color: #FECACA;
+  background: rgba(127, 29, 29, 0.92);
+  border-color: rgba(254, 202, 202, 0.5);
+  color: #FFFFFF;
 }
 
 .ops-main-col {

@@ -1,15 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import {
-  Home,
+  LayoutDashboard,
   PhoneIncoming,
   Ambulance,
   Building2,
   TrafficCone,
-  BarChart2,
+  BarChart3,
   Settings,
   FlaskConical,
   Smartphone,
-  ChevronLeft,
+  PanelLeftClose,
+  PanelLeftOpen,
   ChevronDown,
 } from 'lucide-react';
 import { BrandMark } from '../../components/BrandMark';
@@ -24,7 +25,7 @@ export const NAV_GROUPS = [
     label: 'Operations',
     collapsible: false,
     items: [
-      { id: 'command', label: 'Command Centre', path: '/command-centre', icon: Home },
+      { id: 'command', label: 'Command Centre', path: '/command-centre', icon: LayoutDashboard },
       { id: 'intake', label: 'Emergency Intake', path: '/intake', icon: PhoneIncoming },
       { id: 'fleet', label: 'Fleet Operations', path: '/ambulance', icon: Ambulance },
       { id: 'hospital', label: 'Hospital Network', path: '/hospital', icon: Building2 },
@@ -35,7 +36,7 @@ export const NAV_GROUPS = [
     label: 'Intelligence',
     collapsible: true,
     items: [
-      { id: 'analytics', label: 'Analytics', path: '/analytics', icon: BarChart2 },
+      { id: 'analytics', label: 'Analytics', path: '/analytics', icon: BarChart3 },
     ],
   },
   {
@@ -180,35 +181,16 @@ export function WorkspaceSidebar({
           style={{ padding: collapsed ? '0 8px' : '0 14px', justifyContent: collapsed ? 'center' : 'space-between' }}
         >
           {!collapsed && (
-            <div style={{ display: 'grid', gap: 1 }}>
-              <BrandMark size={26} darkText={false} />
-              <span
-                style={{
-                  fontSize: '10.5px',
-                  color: 'var(--ops-nav-group)',
-                  paddingLeft: 36,
-                  marginTop: -4,
-                  letterSpacing: '0.02em',
-                }}
-              >
-                Emergency Operations
-              </span>
-            </div>
+            <BrandMark size={30} darkText={false} subtitle="Emergency Operations" />
           )}
           <button
             type="button"
             className="ops-sidebar__collapse-btn"
             onClick={onToggleCollapse}
-            aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-            title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+            aria-label={collapsed ? 'Expand menu bar' : 'Collapse menu bar'}
+            title={collapsed ? 'Expand menu bar' : 'Collapse menu bar'}
           >
-            <ChevronLeft
-              size={16}
-              style={{
-                transform: collapsed ? 'rotate(180deg)' : 'none',
-                transition: 'transform 160ms ease',
-              }}
-            />
+            {collapsed ? <PanelLeftOpen size={16} /> : <PanelLeftClose size={16} />}
           </button>
         </div>
 
@@ -221,7 +203,7 @@ export function WorkspaceSidebar({
                 key={group.label}
                 style={
                   idx > 0
-                    ? { borderTop: '1px solid var(--ops-nav-border)', marginTop: 8, paddingTop: 4 }
+                    ? { borderTop: '1px solid rgba(255, 255, 255, 0.14)', marginTop: 8, paddingTop: 4 }
                     : undefined
                 }
               >
@@ -270,7 +252,7 @@ export function WorkspaceSidebar({
                         style={{ justifyContent: collapsed ? 'center' : 'space-between' }}
                       >
                         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
-                          <Icon size={16} aria-hidden="true" style={{ flexShrink: 0 }} />
+                          <Icon size={16} strokeWidth={1.9} aria-hidden="true" style={{ flexShrink: 0 }} />
                           {!collapsed && (
                             <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                               {item.label}
@@ -292,7 +274,7 @@ export function WorkspaceSidebar({
       </div>
 
       {/* Separate Victim View Access */}
-      <div style={{ borderTop: '1px solid var(--ops-nav-border)', padding: '10px 8px' }}>
+      <div style={{ borderTop: '1px solid rgba(255, 255, 255, 0.16)', background: 'rgba(6, 19, 23, 0.45)', padding: '10px 8px' }}>
         <button
           type="button"
           className="ops-nav-item"
@@ -304,7 +286,7 @@ export function WorkspaceSidebar({
           style={{ justifyContent: collapsed ? 'center' : 'space-between' }}
         >
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
-            <Smartphone size={16} aria-hidden="true" />
+            <Smartphone size={16} strokeWidth={1.9} aria-hidden="true" />
             {!collapsed && <span>Victim View</span>}
           </span>
           {!collapsed && activeIncident && (
