@@ -475,7 +475,7 @@ export function CommandCentreWorkspace({ state, busy, onAction, api, onNavigate 
                         {assignedAmb
                           ? `${assignedAmb.callsign}${assignedResp ? ` + ${assignedResp.callsign}` : ''}`
                           : recAmb
-                          ? `Rec: ${recAmb.callsign} (${recAmb.eta_to_scene_min}m)`
+                          ? `Rec: ${recAmb.callsign} (${recAmb.eta_min ?? recAmb.eta_to_scene_min ?? '—'}m)`
                           : 'Unassigned'}
                       </strong>
                     </div>
