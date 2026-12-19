@@ -1,0 +1,13 @@
+services:
+  goldengrid:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "${PORT:-8000}:8000"
+    environment:
+      PORT: "8000"
+      GOLDENGRID_TILE_URL: "${GOLDENGRID_TILE_URL:-https://tile.openstreetmap.org/{z}/{x}/{y}.png}"
+      GOLDENGRID_OSRM_URL: "${GOLDENGRID_OSRM_URL:-https://router.project-osrm.org}"
+      GOLDENGRID_OVERPASS_URL: "${GOLDENGRID_OVERPASS_URL:-https://overpass-api.de/api/interpreter}"
+    restart: unless-stopped

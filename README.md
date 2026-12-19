@@ -56,7 +56,17 @@ uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 Open `http://127.0.0.1:8000` for the public landing page, or `http://127.0.0.1:8000/platform` for the operational console.
 
-### 3. Run Automated Tests
+### 3. Run with Docker (Recommended for Live Deployments)
+```bash
+docker compose up --build
+```
+Or build and run directly:
+```bash
+docker build -t goldengrid .
+docker run -p 8000:8000 -e PORT=8000 goldengrid
+```
+
+### 4. Run Automated Tests
 ```bash
 python3 -m pytest -v
 ```
