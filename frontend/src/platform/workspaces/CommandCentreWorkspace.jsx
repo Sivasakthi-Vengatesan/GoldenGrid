@@ -144,8 +144,8 @@ export function CommandCentreWorkspace({ state, busy, onAction, api, onNavigate 
         <div>
           <h1 className="ops-ws-title">Command Centre</h1>
           <p className="ops-ws-sub">
-            NH-48 · Monitored Corridor KM 35 – 58
-            {activeIncident ? ` · Active Incident ${incident.code}` : ''}
+            NH-48 · KM 35–58
+            {activeIncident ? ` · ${incident.code}` : ''}
           </p>
         </div>
       </div>
@@ -257,7 +257,7 @@ export function CommandCentreWorkspace({ state, busy, onAction, api, onNavigate 
               <div className="ops-surface-alt" style={{ padding: '10px 12px' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
                   <div style={{ fontSize: '13.5px', fontWeight: 600, color: 'var(--ops-text-primary)' }}>
-                    {unverifiedFacilities.length} {unverifiedFacilities.length === 1 ? 'hospital requires' : 'hospitals require'} readiness verification.
+                    {unverifiedFacilities.length} {unverifiedFacilities.length === 1 ? 'hospital' : 'hospitals'} unverified
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                     <button
@@ -322,8 +322,8 @@ export function CommandCentreWorkspace({ state, busy, onAction, api, onNavigate 
 
       {/* 7-Stage Emergency Response Workflow (Active Incident Only) */}
       {activeIncident && (
-        <div className="ops-surface" style={{ padding: '12px 16px', marginBottom: 20, overflowX: 'auto' }}>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, minmax(115px, 1fr))', gap: 8 }}>
+        <div className="ops-surface" style={{ padding: '10px 14px', marginBottom: 20, overflowX: 'auto' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, minmax(110px, 1fr))', gap: 8 }}>
             {WORKFLOW_STAGES.map((st, idx) => {
               const stageState = idx < currentStageIdx ? 'COMPLETED' : idx === currentStageIdx ? 'ACTIVE' : 'PENDING';
               const col =
@@ -336,8 +336,8 @@ export function CommandCentreWorkspace({ state, busy, onAction, api, onNavigate 
                 <div
                   key={st.key}
                   style={{
-                    padding: '6px 8px',
-                    borderTop: `3px solid ${
+                    padding: '6px 6px 2px',
+                    borderTop: `2.5px solid ${
                       stageState === 'COMPLETED'
                         ? 'var(--ops-confirmed)'
                         : stageState === 'ACTIVE'
@@ -346,11 +346,8 @@ export function CommandCentreWorkspace({ state, busy, onAction, api, onNavigate 
                     }`,
                   }}
                 >
-                  <div className="gg-mono" style={{ fontSize: '10.5px', fontWeight: 600, color: col }}>
-                    {stageState}
-                  </div>
-                  <div style={{ fontSize: '12.5px', fontWeight: 600, color: col }}>
-                    {st.label}
+                  <div style={{ fontSize: '12px', fontWeight: stageState === 'ACTIVE' ? 700 : 600, color: col }}>
+                    {idx + 1}. {st.label}
                   </div>
                 </div>
               );
@@ -426,7 +423,7 @@ export function CommandCentreWorkspace({ state, busy, onAction, api, onNavigate 
                     No active incidents
                   </div>
                   <div style={{ fontSize: '13px', color: 'var(--ops-text-secondary)' }}>
-                    Corridor is monitored. Active incidents will appear here.
+                    Monitoring NH-48 KM 35–58
                   </div>
                 </div>
               ) : (

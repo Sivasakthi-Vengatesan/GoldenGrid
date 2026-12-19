@@ -33,7 +33,7 @@ export const NAV_GROUPS = [
     ],
   },
   {
-    label: 'Intelligence',
+    label: 'Reports',
     collapsible: true,
     items: [
       { id: 'analytics', label: 'Analytics', path: '/analytics', icon: BarChart3 },
@@ -47,7 +47,7 @@ export const NAV_GROUPS = [
     ],
   },
   {
-    label: 'Admin / Demo',
+    label: 'Simulation',
     collapsible: true,
     items: [
       { id: 'simulation', label: 'Simulation Lab', path: '/simulation', icon: FlaskConical },
@@ -149,9 +149,9 @@ export function WorkspaceSidebar({
 }) {
   const [openGroups, setOpenGroups] = useState({
     Operations: true,
-    Intelligence: true,
+    Reports: true,
     System: true,
-    'Admin / Demo': true,
+    Simulation: true,
   });
 
   // Ensure the group containing the active workspace is automatically expanded
@@ -181,7 +181,7 @@ export function WorkspaceSidebar({
           style={{ padding: collapsed ? '0 8px' : '0 14px', justifyContent: collapsed ? 'center' : 'space-between' }}
         >
           {!collapsed && (
-            <BrandMark size={30} darkText={false} subtitle="Emergency Operations" />
+            <BrandMark size={30} darkText={false} subtitle="NH-48 Dispatch" />
           )}
           <button
             type="button"

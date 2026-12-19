@@ -57,7 +57,7 @@ export function ResponseIntelligenceWorkspace({ state }) {
         <div>
           <h1 className="ops-ws-title">Analytics</h1>
           <p className="ops-ws-sub">
-            Merged Response Intelligence &amp; Corridor Analytics: stage timings, 24h response trends, network delivery, and hospital readiness.
+            Stage timings, 24h call volume, network delivery, and hospital readiness.
           </p>
         </div>
       </div>
@@ -65,9 +65,9 @@ export function ResponseIntelligenceWorkspace({ state }) {
       {/* Historical Response Analytics (24h) */}
       <div className="ops-surface" style={{ padding: 20, marginBottom: 18 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, flexWrap: 'wrap', gap: 8 }}>
-          <h2 className="ops-section-h">Response Analytics (24h Synthetic Baseline + Live Session)</h2>
+          <h2 className="ops-section-h">24h Response Trend</h2>
           <span className="gg-mono" style={{ fontSize: '0.75rem', color: 'var(--ops-text-muted)' }}>
-            Historical &amp; session telemetry
+            NH-48 Corridor
           </span>
         </div>
 
@@ -112,7 +112,7 @@ export function ResponseIntelligenceWorkspace({ state }) {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 18 }}>
         {/* Actual Response Performance Timings */}
         <div className="ops-surface" style={{ padding: 18 }}>
-          <h2 className="ops-sub-h" style={{ marginBottom: 12 }}>Response Performance (Actual Event Timestamps)</h2>
+          <h2 className="ops-sub-h" style={{ marginBottom: 12 }}>Stage Timings</h2>
           <table className="ops-table">
             <thead>
               <tr>
@@ -168,7 +168,7 @@ export function ResponseIntelligenceWorkspace({ state }) {
 
         {/* Incident Merge Intelligence */}
         <div className="ops-surface" style={{ padding: 18 }}>
-          <h2 className="ops-sub-h" style={{ marginBottom: 12 }}>Incident Merge Intelligence</h2>
+          <h2 className="ops-sub-h" style={{ marginBottom: 12 }}>Incident Merging</h2>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
             <div className="ops-surface-alt" style={{ padding: 12 }}>
               <div className="ops-metric-val">{incomingReports}</div>
@@ -191,7 +191,7 @@ export function ResponseIntelligenceWorkspace({ state }) {
 
         {/* Hospital Readiness Intelligence */}
         <div className="ops-surface" style={{ padding: 18 }}>
-          <h2 className="ops-sub-h" style={{ marginBottom: 12 }}>Hospital Readiness Intelligence</h2>
+          <h2 className="ops-sub-h" style={{ marginBottom: 12 }}>Hospital Readiness</h2>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
             <div className="ops-surface-alt" style={{ padding: 12 }}>
               <div className="ops-metric-val">{readyCount + limitedCount}</div>

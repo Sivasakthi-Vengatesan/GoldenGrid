@@ -26,7 +26,7 @@ const SCENARIOS = [
     purpose: 'Test spatial-temporal Incident Merge clustering without duplicating dispatch.',
     preconditions: 'Active incident (or creates one if none exists).',
     changes: 'Appends bystander source, increments victim count and updates confidence score.',
-    workspaces: 'Command Centre, Emergency Intake, Response Intelligence',
+    workspaces: 'Command Centre, Emergency Intake, Analytics',
     run: (api) =>
       api.bystanderReport({
         km_marker: 40.6,
@@ -44,7 +44,7 @@ const SCENARIOS = [
     purpose: 'Expire Hospital B Trauma Bay, Neurosurgery and ICU heartbeats.',
     preconditions: 'Any state.',
     changes: 'Turns expired capabilities to Unknown and recalculates Right Hospital Engine ranking.',
-    workspaces: 'Hospital Network, Command Centre, Response Intelligence',
+    workspaces: 'Hospital Network, Command Centre, Analytics',
     run: (api) => api.expireHospital('HOSP-2'),
   },
   {
@@ -71,7 +71,7 @@ const SCENARIOS = [
     purpose: 'Restore online connectivity and idempotently retry queued packets.',
     preconditions: 'Offline or degraded mode with queued packets.',
     changes: 'Flushes QUEUED packets to ACKNOWLEDGED without duplicating incident records.',
-    workspaces: 'Network Diagnostics, Response Intelligence',
+    workspaces: 'Network Diagnostics, Analytics',
     run: (api) => api.setNetworkMode('ONLINE', 'Simulation Lab'),
   },
 ];
@@ -86,7 +86,7 @@ export function SimulationLabWorkspace({ state, busy, onAction, api, onNavigate 
         <div>
           <h1 className="ops-ws-title">Simulation Lab</h1>
           <p className="ops-ws-sub">
-            Controlled evaluation workspace. Trigger scenarios, control simulation speed or reset baseline state.
+            Trigger test scenarios, adjust playback speed, or reset corridor state.
           </p>
         </div>
 

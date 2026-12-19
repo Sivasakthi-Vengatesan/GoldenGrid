@@ -515,10 +515,10 @@ export function CorridorMap({
   const preAlertCount = junctions.filter((j) => ['PRE_ALERT', 'ACKNOWLEDGED'].includes(j.state)).length;
   const trafficStatusLabel =
     greenCount > 0
-      ? `Traffic: ${greenCount} Green Corridor (Simulated)`
+      ? `${greenCount} Green Corridor`
       : preAlertCount > 0
-      ? `Traffic: ${preAlertCount} Priority Pre-Alert (Simulated)`
-      : 'Traffic: Normal Flow (Simulated)';
+      ? `${preAlertCount} Priority Signal`
+      : 'Normal Flow';
 
   const selectedVehicle = resources.find((r) => r.id === selectedVehicleId) || null;
   const corridorBounds = geoConfig?.corridor_geojson?.bounds || DEFAULT_BOUNDS;
@@ -601,9 +601,9 @@ export function CorridorMap({
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
           <Layers size={18} style={{ color: 'var(--ops-text-primary)', flexShrink: 0 }} aria-hidden="true" />
           <div>
-            <h2 className="ops-section-h" style={{ fontSize: '15.5px' }}>Corridor Digital Twin</h2>
+            <h2 className="ops-section-h" style={{ fontSize: '15.5px' }}>Corridor Map</h2>
             <div style={{ fontSize: '12px', color: 'var(--ops-text-secondary)', marginTop: 1 }}>
-              NH-48 KM 35–58 · OpenStreetMap Geography + Synthetic Operational Telemetry
+              NH-48 · KM 35–58 (Nelamangala – Dobbaspet)
             </div>
           </div>
         </div>
@@ -721,9 +721,8 @@ export function CorridorMap({
             </div>
           )}
           {!osmHospitalsState.loading && osmHospitalsState.status === 'unavailable' && (
-            <div className="ops-map-overlay-chip" style={{ borderColor: '#FCD34D', color: '#92400E', background: '#FFFBEB' }}>
-              <AlertTriangle size={13} aria-hidden="true" />
-              <span>Overpass hospitals unavailable — showing GoldenGrid monitored hospitals</span>
+            <div className="ops-map-overlay-chip">
+              <span>Monitored hospitals only (Overpass offline)</span>
             </div>
           )}
           {routesState.loading && incident && (
@@ -1273,7 +1272,7 @@ export function CorridorMap({
           </span>
         </div>
         <span style={{ fontSize: '11px', color: 'var(--ops-text-muted)' }}>
-          Real OSM roads &amp; OSRM baseline estimates · Simulated telemetry &amp; traffic signals · Synthetic Prototype
+          © OpenStreetMap · OSRM baseline routing · Simulated dispatch
         </span>
       </div>
     </div>
